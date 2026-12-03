@@ -15,14 +15,14 @@ A more seamless experience with virtual display will be Artemis paired with [Apo
 
 Thortemis is a fork of Artemis that adds an **action pad** for two-screen handhelds such as the AYN Thor. While you stream a game from your PC with Apollo or Sunshine, the second (bottom) screen becomes a touch panel of keys, so you can reach your number bar, interface shortcuts and mouse without a keyboard. It was built for World of Warcraft but sends ordinary Windows key codes, so it works for any game or app.
 
-> **Status:** early release. The pad's logic has automated tests (133 unit tests), but the screens have so far only been checked by building them, not on many devices. Please report problems with your device model and a description of what you saw.
+> **Status:** early release. The pad's logic has automated tests (144 unit tests), but the screens have so far only been checked by building them, not on many devices. Please report problems with your device model and a description of what you saw.
 
 ## What you get
 
-- **Key pages:** Interface, Target, Utility, Chat, Replies and F-Keys, plus a number row. F-Keys is hidden until you turn it on.
+- **Key pages:** Interface (Character, Spellbook, Talents, Quest Log, Map, Social, Guild, Group Finder, Professions, Follow, Hide UI, Sit / stand), Target, Utility, Chat, Replies and F-Keys, plus a number row. F-Keys is hidden until you turn it on.
 - **Tabs on or off:** in Edit, under Tabs, tap a tab to hide or show it, so the pad keeps only what you use. The last tab stays on.
-- **Chat tab:** two columns. On the left, ways to open chat with the on-screen keyboard up: Open chat, Reply, and one-tap Party, Guild, Raid, Say and Yell (each types `/p `, `/g `, `/raid `, `/s ` or `/y ` and waits for your message). On the right, a slash command opener and one-tap commands (Sit, Dance, Follow, Assist, Dismount, Wave). These openers need the Keyboard tab turned on.
-- **Replies tab:** a full-screen grid of 24 one-tap chat lines (Thanks, On my way, Be right back, Need heals, Need rez, LFG, AFK and more), with no number block beside it. Each types into WoW's chat box in whatever channel it opens in. To change the words, tap Edit, pick the button, then Edit message. Start a line with `/p ` or `/s ` to pick a channel.
+- **Chat tab:** two columns. On the left, ways to open chat with the on-screen keyboard up: Open chat, Reply, and one-tap Party, Guild, Raid, Say and Yell (each types `/p `, `/g `, `/raid `, `/s ` or `/y ` and waits for your message). On the right, a slash command opener and seven one-tap emotes and commands (Dance, Assist, Wave, Cheer, Bow, Laugh). These openers need the Keyboard tab turned on.
+- **Replies tab:** a full-screen grid of 24 one-tap chat lines (Thanks, On my way, Be right back, Need heals, Need rez, LFG, AFK and more), with no number block beside it. A row along the top picks the channel for every reply: Say, Yell, Party, Raid or Guild (Say to start with; your pick is remembered). To change the words, tap Edit, pick the button, then Edit message.
 - **Modifiers:** Shift, Ctrl and Alt can be tapped once for the next key or locked on, and combined with any button.
 - **Mouse tab:** touchpad with tap-to-click, two-finger right-click, Left/Hold/Right buttons and a scroll strip.
 - **Keyboard tab:** an on-screen keyboard with three layouts you can switch between from Edit: Two layers (the default: big keys, with `' , . /` on the letters layer and a `#+=` key for the rest of the punctuation, Tab, Ctrl, Alt and the navigation keys; Shift, Backspace, Enter and the layer key stay in the same place on both layers), Square grid (everything on one layer) and Classic.
@@ -34,8 +34,8 @@ Thortemis is a fork of Artemis that adds an **action pad** for two-screen handhe
 - **Layout options:** show pages side by side, swap sides, put the tab bar at the bottom, change text size.
 - **Profiles:** save up to three layouts (for example one per character or spec) and swap between them with the Profile button in the tab bar.
 - **Tab settings:** in Edit, under Tab settings, pick a tab to rename it (up to 12 letters), and for Interface, Utility, Chat and F-Keys choose what sits on its right: the number block, nothing (the buttons spread over the whole width), or another tab's buttons (for example Utility next to Interface). Target always keeps the numbers. Replies, Mouse and Keyboard use the whole screen.
-- **Icons:** in Edit, under Button labels, choose Icons to show pictures instead of words on the Interface buttons (Character, Spellbook, Bags, Map and so on) and the Utility buttons. Off by default; the icons are drawn by the app and have not been checked on a device.
-- **Screen saver:** in Edit, under Screen saver, pick Off, 60, 120 or 180 seconds. After that long untouched the pad goes fully black (no pixels lit on an OLED). Touch to wake it; that first touch is swallowed so it presses nothing. Held keys are released when it blacks out. Off by default; not tested on a device. Style: Black screen, or Bouncing logo (our own THORTEMIS wordmark drifting around and changing colour at each wall, like the old DVD player screensavers).
+- **Icons:** in Edit, under Button labels, choose Icons to show pictures instead of words on the Interface buttons (Character, Spellbook, Map, Follow and so on) and the Utility buttons. Off by default; the icons are drawn by the app and have not been checked on a device.
+- **Screen saver:** in Edit, under Screen saver, pick Off, 60, 120 or 180 seconds. After that long untouched the pad goes fully black (no pixels lit on an OLED). Touch to wake it; that first touch is swallowed so it presses nothing. Held keys are released when it blacks out. Off by default; not tested on a device. Style: Black screen; Bouncing logo (our own THORTEMIS wordmark drifting around and changing colour at each wall, like the old DVD player screensavers); Clock (a dim time that drifts slowly around the screen); or Embers (small glowing dots rising and fading).
 - **Comfort:** the pad appears once the stream has started, dims when idle (3, 5, 10, 20 or 60 seconds, or never; 10 by default) and can vibrate on press (a setting, on by default).
 - **What's new:** a short notes screen shows once after each update, and again from Settings, What's new.
 
@@ -59,7 +59,7 @@ See [docs/ACTION_PAD.md](docs/ACTION_PAD.md) for how the pad works: data flow, f
 
 ## Licence and credit
 
-Artemis is built on Moonlight Android and is licensed under the GNU GPL v3 (see `LICENSE.txt`); this fork keeps that licence and the original authors' credit (see Authors below). The swipe typing word list is derived from the [wordfreq](https://github.com/rspeer/wordfreq) data by Robyn Speer, which is licensed CC BY-SA 4.0, plus a short list of game words. The action pad is an addition on top of [ClassicOldSong's Artemis](https://github.com/ClassicOldSong/moonlight-android), which is a fork of [Moonlight](https://github.com/moonlight-stream/moonlight-android).
+Artemis is built on Moonlight Android and is licensed under the GNU GPL v3 (see `LICENSE.txt`); this fork keeps that licence and the original authors' credit (see Authors below). The swipe typing word list (the 30,000 commonest words plus about 600 MMO terms and chat shorthand such as grats, gz, lfg, wtb, kiting, ubrs) is derived from the [wordfreq](https://github.com/rspeer/wordfreq) data by Robyn Speer, which is licensed CC BY-SA 4.0, plus a list of game words. The action pad is an addition on top of [ClassicOldSong's Artemis](https://github.com/ClassicOldSong/moonlight-android), which is a fork of [Moonlight](https://github.com/moonlight-stream/moonlight-android).
 
 # Features
 

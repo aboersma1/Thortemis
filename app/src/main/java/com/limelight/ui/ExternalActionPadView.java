@@ -297,7 +297,12 @@ public class ExternalActionPadView extends FrameLayout {
             Runnable done = chatReturnTab >= 0 ? this::closeChatKeyboard : null;
             pageHost.addView(new PadKeyboard(kit, null, done), kit.weighted(pageHost, 1f));
         } else {
-            for (Page page : tab.pages) addPage(page, ordinary && side.equals(PadTabOptions.HIDDEN));
+            Page first = tab.pages.get(0);
+            if (tab.kind == Kind.KEYS && first.id.equals(ActionPadKeyMap.REPLIES_TAB_ID)) {
+                addReplies(first);
+            } else {
+                for (Page page : tab.pages) addPage(page, ordinary && side.equals(PadTabOptions.HIDDEN), pageHost, "");
+            }
         }
     }
 
@@ -317,7 +322,35 @@ public class ExternalActionPadView extends FrameLayout {
         }
     }
 
-    private void addPage(Page page, boolean wholeWidth) {
+    /** The Replies tab: a row of channels on top (the chosen one is lit), the reply buttons below. */
+    private void addReplies(Page page) {
+        LinearLayout column = kit.box(LinearLayout.VERTICAL);
+        LinearLayout channels = kit.box(LinearLayout.HORIZONTAL);
+        for (final ActionPadKeyMap.Channel channel : ActionPadKeyMap.REPLY_CHANNELS) {
+            TextView chip = kit.tapButton(channel.label, 13, () -> {
+                settings.saveReplyChannel(channel.id);
+                showTab(tabIndex);
+            });
+            if (channel.id.equals(settings.replyChannel)) {
+                chip.setBackground(kit.rect(settings.theme.accent, settings.theme.accent));
+                chip.setTextColor(settings.theme.bg);
+            }
+            channels.addView(chip, kit.weighted(channels, 1f));
+        }
+        column.addView(channels, kit.weighted(column, 0.9f));
+        LinearLayout grid = kit.box(LinearLayout.HORIZONTAL);
+        addPage(page, false, grid, ActionPadKeyMap.replyChannel(settings.replyChannel).prefix);
+        column.addView(grid, kit.weighted(column, 6f));
+        pageHost.addView(column, kit.weighted(pageHost, 1f));
+    }
+
+    /** A reply with the channel in front, as long as it still fits in one chat line. */
+    private static Slot toChannel(Slot slot, String prefix) {
+        if (prefix.isEmpty() || slot.macro == null || slot.opensKeyboard) return slot;
+        return slot.with(slot.label, slot.vk, slot.mods, slot.color, prefix + slot.macro);
+    }
+
+    private void addPage(Page page, boolean wholeWidth, LinearLayout host, String prefix) {
         List<Slot> slots = settings.config.resolve(page.id, page.slots, false);
         boolean single = tabs.get(tabIndex).pages.size() == 1;
         boolean wide = single && slots.size() > SINGLE_COLUMN_MAX;
@@ -331,9 +364,9 @@ public class ExternalActionPadView extends FrameLayout {
             LinearLayout column = kit.box(LinearLayout.VERTICAL);
             for (Slot slot : slots.subList(Math.min(c * perColumn, slots.size()), Math.min((c + 1) * perColumn, slots.size()))) {
                 float sp = !single ? 12 : page.fullWidth || wholeWidth ? 13 : wide ? 14 : 18;
-                column.addView(keyButton(slot, wrapLabel(slot.label), sp, false), kit.weighted(column, 1f));
+                column.addView(keyButton(toChannel(slot, prefix), wrapLabel(slot.label), sp, false), kit.weighted(column, 1f));
             }
-            pageHost.addView(column, kit.weighted(pageHost, 1f));
+            host.addView(column, kit.weighted(host, 1f));
         }
     }
 
@@ -425,11 +458,11 @@ public class ExternalActionPadView extends FrameLayout {
         setBackgroundColor(0xFF000000);
         saver.setVisibility(VISIBLE);
         saver.bringToFront();
-        saver.run(true, settings.saverLogo);
+        saver.run(true, settings.saverStyle);
     }
 
     private void hideSaver() {
-        saver.run(false, false);
+        saver.run(false, ActionPadSettings.SAVER_BLACK);
         saver.setVisibility(GONE);
         applyBackground();
     }

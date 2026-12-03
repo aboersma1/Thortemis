@@ -21,6 +21,8 @@ public final class ActionPadSettings {
     private static final String KEY_DIM = "list_action_pad_dim";
     private static final String KEY_SAVER = "list_action_pad_saver";
     private static final String KEY_SAVER_LOGO = "checkbox_action_pad_saver_logo";
+    private static final String KEY_SAVER_STYLE = "list_action_pad_saver_style";
+    private static final String KEY_REPLY_CHANNEL = "list_action_pad_reply_channel";
     private static final String KEY_ICONS = "checkbox_action_pad_icon_buttons";
     private static final String KEY_TAB_OPTIONS = "action_pad_tab_options";
     private static final String KEY_SIDE_BY_SIDE = "checkbox_action_pad_side_by_side";
@@ -45,6 +47,20 @@ public final class ActionPadSettings {
     public static final int PROFILE_SLOTS = 3;
     /** The idle times the player can pick, in seconds; 0 means never dim. Matches action_pad_dim_values. */
     public static final int[] DIM_SECONDS = {3, 5, 10, 20, 60, 0};
+    public static final String SAVER_BLACK = "black";
+    public static final String SAVER_LOGO = "logo";
+    public static final String SAVER_CLOCK = "clock";
+    public static final String SAVER_EMBERS = "embers";
+    /** The screen saver styles, as {id, label} pairs, in the order the editor shows them. */
+    public static final String[][] SAVER_STYLES = {
+            {SAVER_BLACK, "Black screen"}, {SAVER_LOGO, "Bouncing logo"}, {SAVER_CLOCK, "Clock"}, {SAVER_EMBERS, "Embers"}};
+
+    /** The style with this id, or black if it is not one. */
+    public static String saverStyleOf(String id) {
+        for (String[] style : SAVER_STYLES) if (style[0].equals(id)) return id;
+        return SAVER_BLACK;
+    }
+
     /** Idle times for the screen saver, which blacks the pad out completely; 0 means never. */
     public static final int[] SAVER_SECONDS = {0, 60, 120, 180};
     /** The F-keys page is hidden unless the player turns it on. */
@@ -57,10 +73,12 @@ public final class ActionPadSettings {
     public long dimMs;
     /** Idle time before the screen saver blacks the pad out; 0 = never. */
     public long saverMs;
-    /** The screen saver shows the bouncing Thortemis mark instead of plain black. */
-    public boolean saverLogo;
+    /** What the screen saver shows: one of the SAVER_ ids. */
+    public String saverStyle = SAVER_BLACK;
     /** Interface and Utility buttons show icons instead of words. */
     public boolean iconButtons;
+    /** The channel id the Replies tab sends to (see {@link ActionPadKeyMap#REPLY_CHANNELS}). */
+    public String replyChannel = "say";
     /** Each tab's own name and what sits on its right. */
     PadTabOptions tabOptions;
     /** Interface, Target, Utility and the other key pages at once, instead of one tab each. */
@@ -103,8 +121,10 @@ public final class ActionPadSettings {
         theme = ActionPadTheme.byId(p.getString(KEY_THEME, ActionPadTheme.DEFAULT_ID));
         dimMs = number(p, KEY_DIM, 10) * 1000L;
         saverMs = number(p, KEY_SAVER, 0) * 1000L;
-        saverLogo = p.getBoolean(KEY_SAVER_LOGO, false);
+        // 1.0.12 had only a bouncing-logo checkbox; keep that choice.
+        saverStyle = saverStyleOf(p.getString(KEY_SAVER_STYLE, p.getBoolean(KEY_SAVER_LOGO, false) ? SAVER_LOGO : SAVER_BLACK));
         iconButtons = p.getBoolean(KEY_ICONS, false);
+        replyChannel = ActionPadKeyMap.replyChannel(p.getString(KEY_REPLY_CHANNEL, "say")).id;
         tabOptions = PadTabOptions.parse(p.getString(KEY_TAB_OPTIONS, ""));
         sideBySide = p.getBoolean(KEY_SIDE_BY_SIDE, false);
         swapSides = p.getBoolean(KEY_SWAP_SIDES, false);
@@ -176,9 +196,14 @@ public final class ActionPadSettings {
         prefs.edit().putString(KEY_SAVER, String.valueOf(seconds)).apply();
     }
 
-    public void saveSaverLogo(boolean on) {
-        saverLogo = on;
-        prefs.edit().putBoolean(KEY_SAVER_LOGO, on).apply();
+    public void saveSaverStyle(String id) {
+        saverStyle = saverStyleOf(id);
+        prefs.edit().putString(KEY_SAVER_STYLE, saverStyle).apply();
+    }
+
+    public void saveReplyChannel(String id) {
+        replyChannel = ActionPadKeyMap.replyChannel(id).id;
+        prefs.edit().putString(KEY_REPLY_CHANNEL, replyChannel).apply();
     }
 
     public void saveIconButtons(boolean on) {

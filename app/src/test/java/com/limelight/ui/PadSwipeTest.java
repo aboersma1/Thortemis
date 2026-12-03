@@ -167,4 +167,19 @@ public class PadSwipeTest {
     public void gameWordsCompleteToo() {
         assertTrue(dictionary.complete("agg", 5).contains("aggro"));
     }
+
+    @Test
+    public void mmoShorthandSwipesToTheRightWord() {
+        for (String word : new String[]{"grats", "lfg", "wtb", "nvm", "brb", "thx", "aggro", "pally", "boomkin", "dkp", "gratz", "glhf"}) {
+            assertTrue(word, decode(swipe(word, 0f, new Random(1)), 3).contains(word));
+        }
+    }
+
+    @Test
+    public void theWordListIsBigAndHasTheMmoTerms() {
+        assertTrue(common.size() >= 30000);
+        for (String word : new String[]{"grats", "gz", "lfm", "ninja", "kiting", "ubrs", "oom", "wipe", "ilvl", "dps"}) {
+            assertTrue(word, dictionary.complete(word, 50).contains(word));
+        }
+    }
 }

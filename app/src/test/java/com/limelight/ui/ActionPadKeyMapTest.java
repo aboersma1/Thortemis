@@ -298,7 +298,7 @@ public class ActionPadKeyMapTest {
         assertTrue(find("Open chat").opensKeyboard);
         assertTrue(find("Slash command").opensKeyboard);
         assertTrue(find("Reply").opensKeyboard);
-        assertTrue(find("Sit").macro != null && !find("Sit").opensKeyboard);
+        assertTrue(find("Dance").macro != null && !find("Dance").opensKeyboard);
     }
 
     @Test
@@ -308,5 +308,66 @@ public class ActionPadKeyMapTest {
         assertEquals('D', keys[0]);
         assertEquals(0xDE, keys[3]);
         assertEquals(ActionPadKeyMap.VK_SPACE, keys[5]);
+    }
+
+    private static ActionPadKeyMap.Page pageOf(String id) {
+        for (ActionPadKeyMap.Page page : ActionPadKeyMap.PAGES) if (page.id.equals(id)) return page;
+        throw new AssertionError(id);
+    }
+
+    private static java.util.List<String> labels(ActionPadKeyMap.Page page) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (ActionPadKeyMap.Slot slot : page.slots) out.add(slot.label);
+        return out;
+    }
+
+    @Test
+    public void interfacePageHasHideUiSitAndFollowButNoSystemAchievementsOrBags() {
+        java.util.List<String> labels = labels(pageOf("interface"));
+        assertTrue(labels.contains("Hide UI") && labels.contains("Sit / stand") && labels.contains("Follow"));
+        assertTrue(!labels.contains("System") && !labels.contains("Achievements") && !labels.contains("Bags"));
+        assertEquals(12, labels.size());
+        // A moved button must not stay on the Utility page too, or its id would be used twice.
+        assertTrue(!labels(pageOf("utility")).contains("Hide UI") && !labels(pageOf("utility")).contains("Sit / stand"));
+    }
+
+    @Test
+    public void chatPageHasCheerAndTwoEvenColumnsWithChannelsOnTheLeft() {
+        java.util.List<String> labels = labels(pageOf("chat"));
+        assertEquals(14, labels.size());
+        assertTrue(labels.contains("Cheer"));
+        for (String gone : new String[]{"Sit", "Follow", "Dismount"}) assertTrue(gone, !labels.contains(gone));
+        assertEquals("Open chat", labels.get(0));
+        assertEquals("Yell", labels.get(6));
+    }
+
+    @Test
+    public void everyButtonIdIsUniqueAcrossAllPages() {
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (ActionPadKeyMap.Page page : ActionPadKeyMap.PAGES) {
+            for (ActionPadKeyMap.Slot slot : page.slots) assertTrue(slot.id, seen.add(slot.id));
+        }
+    }
+
+    @Test
+    public void repliesStartWithHelloAndGoodbyeAndHaveGrats() {
+        java.util.List<String> labels = labels(pageOf("replies"));
+        assertEquals("Hello", labels.get(0));
+        assertEquals("Goodbye", labels.get(1));
+        assertTrue(labels.contains("Grats"));
+    }
+
+    @Test
+    public void replyChannelsAreSayYellPartyRaidGuildAndUnknownMeansSay() {
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (ActionPadKeyMap.Channel c : ActionPadKeyMap.REPLY_CHANNELS) ids.add(c.id);
+        assertEquals(java.util.Arrays.asList("say", "yell", "party", "raid", "guild"), ids);
+        assertEquals("/raid ", ActionPadKeyMap.replyChannel("raid").prefix);
+        assertEquals("/s ", ActionPadKeyMap.replyChannel("nonsense").prefix);
+        for (ActionPadKeyMap.Channel c : ActionPadKeyMap.REPLY_CHANNELS) {
+            for (ActionPadKeyMap.Slot slot : pageOf("replies").slots) {
+                assertTrue(c.id + " " + slot.label, ActionPadKeyMap.canType(c.prefix + slot.macro));
+            }
+        }
     }
 }

@@ -19,7 +19,7 @@ import java.util.Set;
 final class PadIcons {
     private static final Set<String> IDS = new HashSet<>(Arrays.asList(
             "Character", "Spellbook", "Talents", "Quest Log", "Map", "Social", "Guild", "Group Finder",
-            "Achievements", "Professions", "Bags", "System",
+            "Professions", "Follow",
             "Sheathe weapons", "Auto-run", "Walk / run", "Sit / stand", "Hide UI", "Enemy nameplates",
             "Friendly nameplates", "Chat page up", "Chat page down", "Screenshot"));
 
@@ -133,45 +133,17 @@ final class PadIcons {
                     ring(c, 10, 10, 6);
                     poly(c, false, 14.5f, 14.5f, 20, 20);
                     break;
-                case "Achievements":
-                    path.reset();
-                    path.moveTo(7, 4);
-                    path.lineTo(17, 4);
-                    path.lineTo(17, 10);
-                    path.quadTo(17, 15, 12, 15);
-                    path.quadTo(7, 15, 7, 10);
-                    path.close();
-                    c.drawPath(path, line);
-                    poly(c, false, 12, 15, 12, 19);
-                    poly(c, false, 8, 20, 16, 20);
-                    path.reset();
-                    path.moveTo(7, 6);
-                    path.lineTo(4, 6);
-                    path.quadTo(4, 10, 8, 11);
-                    path.moveTo(17, 6);
-                    path.lineTo(20, 6);
-                    path.quadTo(20, 10, 16, 11);
-                    c.drawPath(path, line);
-                    break;
                 case "Professions":
                     poly(c, false, 5, 19, 13, 11);
                     line.setStrokeWidth(4.5f);
                     poly(c, false, 11, 6, 18, 13);
                     line.setStrokeWidth(2f);
                     break;
-                case "Bags":
-                    rrect(c, 5, 9, 19, 21, 4, line);
-                    arc(c, 8, 3, 16, 12, 180, 180);
-                    poly(c, false, 5, 14, 19, 14);
-                    break;
-                case "System":
-                    ring(c, 12, 12, 4);
-                    ring(c, 12, 12, 7);
-                    for (int i = 0; i < 8; i++) {
-                        double a = Math.PI / 4 * i;
-                        float cs = (float) Math.cos(a), sn = (float) Math.sin(a);
-                        poly(c, false, 12 + 7 * cs, 12 + 7 * sn, 12 + 10 * cs, 12 + 10 * sn);
-                    }
+                case "Follow":
+                    ring(c, 7, 8, 2.5f);
+                    arc(c, 2, 13, 12, 23, 180, 180);
+                    poly(c, false, 14, 12, 21, 12);
+                    poly(c, false, 18, 8, 22, 12, 18, 16);
                     break;
                 case "Sheathe weapons":
                     poly(c, false, 6, 18, 18, 6);

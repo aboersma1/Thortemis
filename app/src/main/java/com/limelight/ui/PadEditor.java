@@ -157,9 +157,9 @@ final class PadEditor extends LinearLayout {
         }
         list.addView(chipRows(savers, 4));
         List<View> styles = new ArrayList<>();
-        for (final boolean logo : new boolean[]{false, true}) {
-            styles.add(choice(logo ? "Bouncing logo" : "Black screen", kit.settings.saverLogo == logo, () -> {
-                kit.settings.saveSaverLogo(logo);
+        for (final String[] style : ActionPadSettings.SAVER_STYLES) {
+            styles.add(choice(style[1], kit.settings.saverStyle.equals(style[0]), () -> {
+                kit.settings.saveSaverStyle(style[0]);
                 onChanged.run();
                 showMainInPlace();
             }));

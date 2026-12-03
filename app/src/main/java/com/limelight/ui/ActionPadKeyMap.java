@@ -193,11 +193,10 @@ public final class ActionPadKeyMap {
                     page("Social", 'O'),
                     page("Guild", 'J'),
                     page("Group Finder", 'I'),
-                    page("Achievements", 'Y'),
                     page("Professions", 'K'),
-                    page("Bags", 'B'),
-                    // Escape opens the game menu ("System") when nothing else is open.
-                    page("System", VK_ESCAPE)),
+                    macro("Follow", "/follow"),
+                    page("Hide UI", 'Z', VK_LMENU),
+                    page("Sit / stand", 'X')),
             new Page("target", "Target",
                     page("Self", VK_F1),
                     page("Party 1", VK_F1 + 1),
@@ -210,8 +209,6 @@ public final class ActionPadKeyMap {
                     page("Sheathe weapons", 'Z'),
                     page("Auto-run", VK_NUMLOCK),
                     page("Walk / run", VK_DIVIDE),
-                    page("Sit / stand", 'X'),
-                    page("Hide UI", 'Z', VK_LMENU),
                     page("Enemy nameplates", 'V'),
                     page("Friendly nameplates", 'V', VK_LSHIFT),
                     page("Chat page up", VK_PRIOR),
@@ -227,13 +224,13 @@ public final class ActionPadKeyMap {
                     opener("Say", "/s "),
                     opener("Yell", "/y "),
                     chat("Slash command", VK_OEM_2),
-                    macro("Sit", "/sit"),
                     macro("Dance", "/dance"),
-                    macro("Follow", "/follow"),
                     macro("Assist", "/assist"),
-                    macro("Dismount", "/dismount"),
-                    macro("Wave", "/wave")),
-            // Plain lines for whatever channel the chat box opens in. A "/p " or "/s " in front picks one.
+                    macro("Wave", "/wave"),
+                    macro("Cheer", "/cheer"),
+                    macro("Bow", "/bow"),
+                    macro("Laugh", "/laugh")),
+            // Plain lines. The row of channels along the top of the tab puts "/s ", "/y ", "/p ", "/raid " or "/g " in front.
             new Page(ActionPadKeyMap.REPLIES_TAB_ID, "Replies", true,
                     macro("Hello", "Hello everyone!"),
                     macro("Goodbye", "Thanks for the run, bye!"),
@@ -249,15 +246,15 @@ public final class ActionPadKeyMap {
                     macro("Sorry", "Sorry about that"),
                     macro("Good job", "Nice job everyone!"),
                     macro("No problem", "No problem!"),
-                    macro("Good luck", "Good luck!"),
-                    macro("Lets go", "Let's go!"),
-                    macro("Hold up", "Hold up, wait for the tank"),
+                    macro("GL HF", "Good luck, have fun!"),
+                    macro("Follow me", "Follow me!"),
+                    macro("One sec", "One sec, please"),
                     macro("Need rez", "Need a rez please"),
                     macro("Buffs please", "Buffs please?"),
                     macro("LFG", "Looking for group, any role"),
                     macro("Summon me", "Summon please?"),
-                    macro("Incoming", "Incoming, watch out!"),
-                    macro("Nice one", "Nice one!"),
+                    macro("Ready check", "Ready check?"),
+                    macro("Grats", "Grats!"),
                     macro("AFK", "AFK, back in a few minutes")),
             new Page("fkeys", "F-Keys", fKeys())));
 
@@ -293,6 +290,33 @@ public final class ActionPadKeyMap {
 
     /** The touchpad and on-screen keyboard tabs, shown after the key pages. */
     public static final String REPLIES_TAB_ID = "replies";
+
+    /** A chat channel the Replies tab can send to. */
+    public static final class Channel {
+        public final String id;
+        public final String label;
+        public final String prefix;
+
+        Channel(String id, String label, String prefix) {
+            this.id = id;
+            this.label = label;
+            this.prefix = prefix;
+        }
+    }
+
+    /** The channels along the top of the Replies tab. */
+    public static final List<Channel> REPLY_CHANNELS = Collections.unmodifiableList(Arrays.asList(
+            new Channel("say", "Say", "/s "),
+            new Channel("yell", "Yell", "/y "),
+            new Channel("party", "Party", "/p "),
+            new Channel("raid", "Raid", "/raid "),
+            new Channel("guild", "Guild", "/g ")));
+
+    /** The channel with this id, or Say if it is not one. */
+    public static Channel replyChannel(String id) {
+        for (Channel channel : REPLY_CHANNELS) if (channel.id.equals(id)) return channel;
+        return REPLY_CHANNELS.get(0);
+    }
     public static final String MOUSE_TAB_ID = "mouse";
     public static final String KEYBOARD_TAB_ID = "keyboard";
 

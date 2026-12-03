@@ -153,12 +153,12 @@ public class PadInputTest {
     public void chatMacroTypesEnterTextEnterWithNoModifiers() {
         input.toggleModifier(SHIFT);
         host.events.clear();
-        assertEquals(null, input.press(page("Sit")));
+        assertEquals(null, input.press(page("Bow")));
         assertEquals(Arrays.asList("-A0/0"), host.events);
         host.events.clear();
         later.runAll();
-        assertEquals(Arrays.asList("+0D/0", "-0D/0", "+BF/0", "-BF/0", "+53/0", "-53/0", "+49/0", "-49/0",
-                "+54/0", "-54/0", "+0D/0", "-0D/0"), host.events);
+        assertEquals(Arrays.asList("+0D/0", "-0D/0", "+BF/0", "-BF/0", "+42/0", "-42/0", "+4F/0", "-4F/0",
+                "+57/0", "-57/0", "+0D/0", "-0D/0"), host.events);
     }
 
     @Test

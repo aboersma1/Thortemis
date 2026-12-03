@@ -79,4 +79,14 @@ public class ActionPadSettingsTest {
         expected.remove("fkeys");
         assertEquals(expected, new ArrayList<>(ActionPadSettings.defaultTabs()));
     }
+
+    @Test
+    public void saverStylesAreBlackLogoClockEmbersAndUnknownMeansBlack() {
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (String[] style : ActionPadSettings.SAVER_STYLES) ids.add(style[0]);
+        assertEquals(java.util.Arrays.asList("black", "logo", "clock", "embers"), ids);
+        assertEquals("clock", ActionPadSettings.saverStyleOf("clock"));
+        assertEquals("black", ActionPadSettings.saverStyleOf("nonsense"));
+        assertEquals("black", ActionPadSettings.saverStyleOf(null));
+    }
 }

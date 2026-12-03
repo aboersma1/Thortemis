@@ -37,13 +37,13 @@ public class PadConfigTest {
     @Test
     public void remapKeepsTheButtonButChangesWhatItSends() {
         PadConfig config = new PadConfig();
-        config.setKey("Bags", 'V', ActionPadKeyMap.MOD_SHIFT | ActionPadKeyMap.MOD_ALT);
-        Slot bags = byId(config.resolve("interface", INTERFACE, false), "Bags");
-        assertEquals('V', bags.vk);
-        assertEquals(2, bags.mods.length);
-        assertEquals(ActionPadKeyMap.VK_LSHIFT, bags.mods[0]);
-        assertEquals(ActionPadKeyMap.VK_LMENU, bags.mods[1]);
-        assertEquals("Bags", bags.label);
+        config.setKey("Map", 'V', ActionPadKeyMap.MOD_SHIFT | ActionPadKeyMap.MOD_ALT);
+        Slot map = byId(config.resolve("interface", INTERFACE, false), "Map");
+        assertEquals('V', map.vk);
+        assertEquals(2, map.mods.length);
+        assertEquals(ActionPadKeyMap.VK_LSHIFT, map.mods[0]);
+        assertEquals(ActionPadKeyMap.VK_LMENU, map.mods[1]);
+        assertEquals("Map", map.label);
     }
 
     @Test
@@ -87,14 +87,14 @@ public class PadConfigTest {
         assertEquals("Quest Log", ids.get(4));
         config.move("interface", INTERFACE, "Character", -1);
         assertEquals("Character", ids(config.resolve("interface", INTERFACE, false)).get(0));
-        config.move("interface", INTERFACE, "System", 1);
-        assertEquals("System", ids(config.resolve("interface", INTERFACE, false)).get(INTERFACE.size() - 1));
+        config.move("interface", INTERFACE, "Sit / stand", 1);
+        assertEquals("Sit / stand", ids(config.resolve("interface", INTERFACE, false)).get(INTERFACE.size() - 1));
     }
 
     @Test
     public void resettingEverythingBringsBackTheDefaults() {
         PadConfig config = new PadConfig();
-        config.setKey("Bags", 'V', 0);
+        config.setKey("Map", 'V', 0);
         config.setHidden("Map", true);
         config.move("interface", INTERFACE, "Map", -1);
         config.clear();
@@ -105,18 +105,18 @@ public class PadConfigTest {
     @Test
     public void resetButtonKeepsOtherEdits() {
         PadConfig config = new PadConfig();
-        config.setKey("Bags", 'V', 0);
+        config.setKey("Social", 'V', 0);
         config.setName("Map", "World");
-        config.resetButton("Bags");
+        config.resetButton("Social");
         List<Slot> out = config.resolve("interface", INTERFACE, false);
-        assertEquals('B', byId(out, "Bags").vk);
+        assertEquals('O', byId(out, "Social").vk);
         assertEquals("World", byId(out, "Map").label);
     }
 
     @Test
     public void savesAndLoadsEverything() {
         PadConfig config = new PadConfig();
-        config.setKey("Bags", 'V', ActionPadKeyMap.MOD_CTRL);
+        config.setKey("Map", 'V', ActionPadKeyMap.MOD_CTRL);
         config.setName("Map", "World map");
         config.setColor("Social", 0xFF1E88E5);
         config.setHidden("Guild", true);
@@ -136,9 +136,9 @@ public class PadConfigTest {
 
     @Test
     public void damagedSavesAreSkippedNotFatal() {
-        PadConfig loaded = PadConfig.parse("garbage\nE\tBags\tnotanumber\t0\t0\t0\t\nE\tMap\t86\t0\t0\t0\t\nE\ttoo\tshort\n");
+        PadConfig loaded = PadConfig.parse("garbage\nE\tSocial\tnotanumber\t0\t0\t0\t\nE\tMap\t86\t0\t0\t0\t\nE\ttoo\tshort\n");
         assertEquals('V', byId(loaded.resolve("interface", INTERFACE, false), "Map").vk);
-        assertEquals('B', byId(loaded.resolve("interface", INTERFACE, false), "Bags").vk);
+        assertEquals('O', byId(loaded.resolve("interface", INTERFACE, false), "Social").vk);
         assertTrue(PadConfig.parse(null).isEmpty());
     }
 
@@ -205,8 +205,8 @@ public class PadConfigTest {
 
     @Test
     public void buttonsSavedByEarlierVersionsStillLoad() {
-        PadConfig old = PadConfig.parse("E\tBags\t86\t0\t0\t0\tPack\n");
-        assertEquals("Pack", byId(old.resolve("interface", INTERFACE, false), "Bags").label);
+        PadConfig old = PadConfig.parse("E\tMap\t86\t0\t0\t0\tPack\n");
+        assertEquals("Pack", byId(old.resolve("interface", INTERFACE, false), "Map").label);
     }
 
     @Test
