@@ -133,15 +133,22 @@ public final class ActionPadKeyMap {
         public final List<Slot> slots;
         /** Takes the whole screen, with no modifier row or number block beside it, and may hold up to {@link #MAX_FULL_PAGE} buttons. */
         public final boolean fullWidth;
+        /** Buttons per column on a full-width page (columns fill top to bottom). */
+        public final int rows;
 
         Page(String id, String title, Slot... slots) {
-            this(id, title, false, slots);
+            this(id, title, false, FULL_PAGE_ROWS, slots);
         }
 
         Page(String id, String title, boolean fullWidth, Slot... slots) {
+            this(id, title, fullWidth, FULL_PAGE_ROWS, slots);
+        }
+
+        Page(String id, String title, boolean fullWidth, int rows, Slot... slots) {
             this.id = id;
             this.title = title;
             this.fullWidth = fullWidth;
+            this.rows = rows;
             this.slots = Collections.unmodifiableList(Arrays.asList(slots));
         }
     }
@@ -259,18 +266,20 @@ public final class ActionPadKeyMap {
                     macro("Grats", "Grats!"),
                     macro("AFK", "AFK, back in a few minutes")),
             new Page("fkeys", "F-Keys", fKeys()),
-            new Page("paddles", "Paddles", true, paddles())));
+            new Page("paddles", "Paddles", true, 2, paddles())));
 
     /**
      * Extra controller buttons for the Controller Forever addon: back paddles (L4, R4, L5, R5) and extra
      * buttons (E1 to E4). Windows cannot see most of them, so the addon lets each one be a keyboard key
      * instead; these send F13 to F20 so they never clash with a normal key. Each can be changed in Edit to
-     * match whatever the addon was taught.
+     * match whatever the addon was taught. Two rows of four, E1 L4 R4 E2 over E3 L5 R5 E4; columns fill top
+     * to bottom, so the list runs down each column in turn.
      */
     private static Slot[] paddles() {
-        String[] names = {"L4", "R4", "L5", "R5", "E1", "E2", "E3", "E4"};
+        String[] names = {"E1", "E3", "L4", "L5", "R4", "R5", "E2", "E4"};
+        int[] keys = {VK_F13 + 4, VK_F13 + 6, VK_F13, VK_F13 + 2, VK_F13 + 1, VK_F13 + 3, VK_F13 + 5, VK_F13 + 7};
         Slot[] out = new Slot[names.length];
-        for (int i = 0; i < names.length; i++) out[i] = page(names[i], VK_F13 + i);
+        for (int i = 0; i < names.length; i++) out[i] = page(names[i], keys[i]);
         return out;
     }
 

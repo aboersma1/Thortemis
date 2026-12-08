@@ -356,7 +356,7 @@ public class ExternalActionPadView extends FrameLayout {
         boolean wide = single && slots.size() > SINGLE_COLUMN_MAX;
         // With nothing on the right the page has the whole width, so it spreads over more columns.
         int columns = page.fullWidth
-                ? Math.max(1, (slots.size() + ActionPadKeyMap.FULL_PAGE_ROWS - 1) / ActionPadKeyMap.FULL_PAGE_ROWS)
+                ? Math.max(1, (slots.size() + page.rows - 1) / page.rows)
                 : wholeWidth && single ? Math.min(4, Math.max(2, (slots.size() + 5) / 6))
                 : wide ? 2 : 1;
         int perColumn = (slots.size() + columns - 1) / columns;

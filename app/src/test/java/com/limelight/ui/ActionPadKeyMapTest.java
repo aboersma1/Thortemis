@@ -315,6 +315,11 @@ public class ActionPadKeyMapTest {
         throw new AssertionError(id);
     }
 
+    private static int vkOf(ActionPadKeyMap.Page page, String label) {
+        for (ActionPadKeyMap.Slot slot : page.slots) if (slot.label.equals(label)) return slot.vk;
+        throw new AssertionError(label);
+    }
+
     private static java.util.List<String> labels(ActionPadKeyMap.Page page) {
         java.util.List<String> out = new java.util.ArrayList<>();
         for (ActionPadKeyMap.Slot slot : page.slots) out.add(slot.label);
@@ -374,13 +379,20 @@ public class ActionPadKeyMapTest {
     @Test
     public void paddlesPageHasTheEightLAndEButtonsOnDistinctKeysAndFillsTheScreen() {
         ActionPadKeyMap.Page page = pageOf("paddles");
-        assertEquals(java.util.Arrays.asList("L4", "R4", "L5", "R5", "E1", "E2", "E3", "E4"), labels(page));
+        assertEquals(java.util.Arrays.asList("E1", "E3", "L4", "L5", "R4", "R5", "E2", "E4"), labels(page));
+        // Two rows, filled column by column: E1 L4 R4 E2 over E3 L5 R5 E4.
+        assertEquals(2, page.rows);
+        assertEquals(4, (page.slots.size() + page.rows - 1) / page.rows);
         assertTrue(page.fullWidth);
         assertEquals(0, page.slots.size() % 2);
         java.util.Set<Integer> keys = new java.util.HashSet<>();
         for (ActionPadKeyMap.Slot slot : page.slots) assertTrue(slot.label, keys.add(slot.vk));
-        assertEquals(0x7C, page.slots.get(0).vk);   // L4 is F13
-        assertEquals(0x83, page.slots.get(7).vk);   // E4 is F20
+        assertEquals(0x7C, vkOf(page, "L4"));   // L4 is F13
+        assertEquals(0x83, vkOf(page, "E4"));   // E4 is F20
+        assertEquals(0x7D, vkOf(page, "R4"));
+        assertEquals(0x7E, vkOf(page, "L5"));
+        assertEquals(0x7F, vkOf(page, "R5"));
+        assertEquals(0x80, vkOf(page, "E1"));
         assertTrue(page.slots.size() <= ActionPadKeyMap.MAX_PAGE);
     }
 
