@@ -259,18 +259,18 @@ public final class ActionPadKeyMap {
                     macro("Grats", "Grats!"),
                     macro("AFK", "AFK, back in a few minutes")),
             new Page("fkeys", "F-Keys", fKeys()),
-            new Page("paddles", "Paddles", paddles())));
+            new Page("paddles", "Paddles", true, paddles())));
 
     /**
-     * Extra controller buttons for the Controller Forever addon: back paddles (L4, R4, L5, R5), extra buttons
-     * (E1 to E4) and Scuf buttons (G1 to G5). Windows cannot see most of them, so the addon lets each one be a
-     * keyboard key instead; these send F13 to F24 (then Scroll Lock) so they never clash with a normal key.
-     * Each can be changed in Edit to match whatever the addon was taught.
+     * Extra controller buttons for the Controller Forever addon: back paddles (L4, R4, L5, R5) and extra
+     * buttons (E1 to E4). Windows cannot see most of them, so the addon lets each one be a keyboard key
+     * instead; these send F13 to F20 so they never clash with a normal key. Each can be changed in Edit to
+     * match whatever the addon was taught.
      */
     private static Slot[] paddles() {
-        String[] names = {"L4", "R4", "L5", "R5", "E1", "E2", "E3", "E4", "G1", "G2", "G3", "G4", "G5"};
+        String[] names = {"L4", "R4", "L5", "R5", "E1", "E2", "E3", "E4"};
         Slot[] out = new Slot[names.length];
-        for (int i = 0; i < names.length; i++) out[i] = page(names[i], i < 12 ? VK_F13 + i : VK_SCROLL);
+        for (int i = 0; i < names.length; i++) out[i] = page(names[i], VK_F13 + i);
         return out;
     }
 
