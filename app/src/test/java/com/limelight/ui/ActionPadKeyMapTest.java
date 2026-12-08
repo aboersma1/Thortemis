@@ -387,12 +387,12 @@ public class ActionPadKeyMapTest {
         assertEquals(0, page.slots.size() % 2);
         java.util.Set<Integer> keys = new java.util.HashSet<>();
         for (ActionPadKeyMap.Slot slot : page.slots) assertTrue(slot.label, keys.add(slot.vk));
-        assertEquals(0x7C, vkOf(page, "L4"));   // L4 is F13
-        assertEquals(0x83, vkOf(page, "E4"));   // E4 is F20
-        assertEquals(0x7D, vkOf(page, "R4"));
-        assertEquals(0x7E, vkOf(page, "L5"));
-        assertEquals(0x7F, vkOf(page, "R5"));
-        assertEquals(0x80, vkOf(page, "E1"));
+        assertEquals(0x61, vkOf(page, "L4"));   // Numpad 1
+        assertEquals(0x62, vkOf(page, "R4"));
+        assertEquals(0x63, vkOf(page, "L5"));
+        assertEquals(0x64, vkOf(page, "R5"));
+        assertEquals(0x65, vkOf(page, "E1"));
+        assertEquals(0x68, vkOf(page, "E4"));   // Numpad 8
         assertTrue(page.slots.size() <= ActionPadKeyMap.MAX_PAGE);
     }
 

@@ -271,13 +271,14 @@ public final class ActionPadKeyMap {
     /**
      * Extra controller buttons for the Controller Forever addon: back paddles (L4, R4, L5, R5) and extra
      * buttons (E1 to E4). Windows cannot see most of them, so the addon lets each one be a keyboard key
-     * instead; these send F13 to F20 so they never clash with a normal key. Each can be changed in Edit to
+     * instead; these send Numpad 1 to 8 (F13 to F20 were not learned by the addon), which need NumLock on at the PC. Each can be changed in Edit to
      * match whatever the addon was taught. Two rows of four, E1 L4 R4 E2 over E3 L5 R5 E4; columns fill top
      * to bottom, so the list runs down each column in turn.
      */
     private static Slot[] paddles() {
         String[] names = {"E1", "E3", "L4", "L5", "R4", "R5", "E2", "E4"};
-        int[] keys = {VK_F13 + 4, VK_F13 + 6, VK_F13, VK_F13 + 2, VK_F13 + 1, VK_F13 + 3, VK_F13 + 5, VK_F13 + 7};
+        // L4 R4 L5 R5 E1 E2 E3 E4 = Numpad 1 to 8.
+        int[] keys = {0x65, 0x67, 0x61, 0x63, 0x62, 0x64, 0x66, 0x68};
         Slot[] out = new Slot[names.length];
         for (int i = 0; i < names.length; i++) out[i] = page(names[i], keys[i]);
         return out;
