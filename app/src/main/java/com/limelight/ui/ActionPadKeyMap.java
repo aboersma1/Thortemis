@@ -27,6 +27,8 @@ public final class ActionPadKeyMap {
     public static final int VK_SNAPSHOT = 0x2C; // Print Screen
     public static final int VK_DIVIDE = 0x6F;   // Numpad /
     public static final int VK_F1 = 0x70;
+    public static final int VK_F13 = 0x7C;
+    public static final int VK_SCROLL = 0x91;
     public static final int VK_NUMLOCK = 0x90;
     public static final int VK_LSHIFT = 0xA0;
     public static final int VK_LCONTROL = 0xA2;
@@ -256,7 +258,21 @@ public final class ActionPadKeyMap {
                     macro("Ready check", "Ready check?"),
                     macro("Grats", "Grats!"),
                     macro("AFK", "AFK, back in a few minutes")),
-            new Page("fkeys", "F-Keys", fKeys())));
+            new Page("fkeys", "F-Keys", fKeys()),
+            new Page("paddles", "Paddles", paddles())));
+
+    /**
+     * Extra controller buttons for the Controller Forever addon: back paddles (L4, R4, L5, R5), extra buttons
+     * (E1 to E4) and Scuf buttons (G1 to G5). Windows cannot see most of them, so the addon lets each one be a
+     * keyboard key instead; these send F13 to F24 (then Scroll Lock) so they never clash with a normal key.
+     * Each can be changed in Edit to match whatever the addon was taught.
+     */
+    private static Slot[] paddles() {
+        String[] names = {"L4", "R4", "L5", "R5", "E1", "E2", "E3", "E4", "G1", "G2", "G3", "G4", "G5"};
+        Slot[] out = new Slot[names.length];
+        for (int i = 0; i < names.length; i++) out[i] = page(names[i], i < 12 ? VK_F13 + i : VK_SCROLL);
+        return out;
+    }
 
     private static Slot[] fKeys() {
         Slot[] out = new Slot[12];
@@ -429,14 +445,14 @@ public final class ActionPadKeyMap {
         List<KeyDef> k = new ArrayList<>();
         for (char c = 'A'; c <= 'Z'; c++) k.add(new KeyDef("Letters", String.valueOf(c), c));
         for (char c = '0'; c <= '9'; c++) k.add(new KeyDef("Digits", String.valueOf(c), c));
-        for (int i = 1; i <= 12; i++) k.add(new KeyDef("Function", "F" + i, VK_F1 + i - 1));
+        for (int i = 1; i <= 24; i++) k.add(new KeyDef("Function", "F" + i, VK_F1 + i - 1));
         String[] edit = {"Esc", "Tab", "Enter", "Space", "Bksp", "Ins", "Del", "Home", "End", "PgUp", "PgDn", "Left", "Up", "Right", "Down"};
         int[] editVk = {VK_ESCAPE, VK_TAB, VK_RETURN, VK_SPACE, VK_BACK, 0x2D, 0x2E, 0x24, 0x23, VK_PRIOR, VK_NEXT, 0x25, 0x26, 0x27, 0x28};
         for (int i = 0; i < edit.length; i++) k.add(new KeyDef("Navigation", edit[i], editVk[i]));
         for (char c : ";=,-./`[\\]'".toCharArray()) k.add(new KeyDef("Symbols", String.valueOf(c), vkOf(c)));
         for (int i = 0; i <= 9; i++) k.add(new KeyDef("Numpad", "KP" + i, 0x60 + i));
-        String[] pad = {"KP*", "KP+", "KP-", "KP.", "KP/", "NumLk", "Caps", "PrtSc"};
-        int[] padVk = {0x6A, 0x6B, 0x6D, 0x6E, VK_DIVIDE, VK_NUMLOCK, 0x14, VK_SNAPSHOT};
+        String[] pad = {"KP*", "KP+", "KP-", "KP.", "KP/", "NumLk", "Caps", "PrtSc", "ScrLk"};
+        int[] padVk = {0x6A, 0x6B, 0x6D, 0x6E, VK_DIVIDE, VK_NUMLOCK, 0x14, VK_SNAPSHOT, VK_SCROLL};
         for (int i = 0; i < pad.length; i++) k.add(new KeyDef("Numpad", pad[i], padVk[i]));
         return k;
     }

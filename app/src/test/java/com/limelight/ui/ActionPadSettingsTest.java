@@ -1,6 +1,7 @@
 package com.limelight.ui;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -74,9 +75,10 @@ public class ActionPadSettingsTest {
     }
 
     @Test
-    public void everyTabButFKeysIsOnByDefault() {
+    public void everyTabButFKeysAndPaddlesIsOnByDefault() {
         List<String> expected = new ArrayList<>(ActionPadKeyMap.tabIds());
         expected.remove("fkeys");
+        expected.remove("paddles");
         assertEquals(expected, new ArrayList<>(ActionPadSettings.defaultTabs()));
     }
 
@@ -88,5 +90,13 @@ public class ActionPadSettingsTest {
         assertEquals("clock", ActionPadSettings.saverStyleOf("clock"));
         assertEquals("black", ActionPadSettings.saverStyleOf("nonsense"));
         assertEquals("black", ActionPadSettings.saverStyleOf(null));
+    }
+
+    @Test
+    public void paddlesAndFKeysAreOffUntilTurnedOn() {
+        java.util.Set<String> defaults = ActionPadSettings.defaultTabs();
+        assertTrue(!defaults.contains("paddles") && !defaults.contains("fkeys"));
+        assertTrue(defaults.contains("interface") && defaults.contains("keyboard"));
+        assertTrue(ActionPadKeyMap.tabIds().contains("paddles"));
     }
 }

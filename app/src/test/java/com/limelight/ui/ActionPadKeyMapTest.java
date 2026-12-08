@@ -370,4 +370,24 @@ public class ActionPadKeyMapTest {
             }
         }
     }
+
+    @Test
+    public void paddlesPageHasAllThirteenControllerButtonsOnDistinctKeys() {
+        ActionPadKeyMap.Page page = pageOf("paddles");
+        assertEquals(java.util.Arrays.asList("L4", "R4", "L5", "R5", "E1", "E2", "E3", "E4", "G1", "G2", "G3", "G4", "G5"), labels(page));
+        java.util.Set<Integer> keys = new java.util.HashSet<>();
+        for (ActionPadKeyMap.Slot slot : page.slots) assertTrue(slot.label, keys.add(slot.vk));
+        assertEquals(0x7C, page.slots.get(0).vk);   // L4 is F13
+        assertEquals(0x87, page.slots.get(11).vk);  // G4 is F24
+        assertEquals(0x91, page.slots.get(12).vk);  // G5 is Scroll Lock
+        assertTrue(page.slots.size() <= ActionPadKeyMap.MAX_PAGE);
+    }
+
+    @Test
+    public void thePickerCanChooseF13ToF24AndScrollLock() {
+        java.util.Set<String> names = new java.util.HashSet<>();
+        for (ActionPadKeyMap.KeyDef key : ActionPadKeyMap.KEYS) names.add(key.label);
+        for (int i = 13; i <= 24; i++) assertTrue("F" + i, names.contains("F" + i));
+        assertTrue(names.contains("ScrLk"));
+    }
 }

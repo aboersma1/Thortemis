@@ -63,8 +63,8 @@ public final class ActionPadSettings {
 
     /** Idle times for the screen saver, which blacks the pad out completely; 0 means never. */
     public static final int[] SAVER_SECONDS = {0, 60, 120, 180};
-    /** The F-keys page is hidden unless the player turns it on. */
-    private static final String HIDDEN_BY_DEFAULT = "fkeys";
+    /** These pages are hidden unless the player turns them on. */
+    private static final String[] HIDDEN_BY_DEFAULT = {"fkeys", "paddles"};
 
     /** Ids of the tabs to show. Never empty. */
     public Set<String> shownTabs;
@@ -148,10 +148,10 @@ public final class ActionPadSettings {
         return new ActionPadSettings(PreferenceManager.getDefaultSharedPreferences(context));
     }
 
-    /** Every tab but F-Keys. */
+    /** Every tab but F-Keys and Paddles. */
     public static Set<String> defaultTabs() {
         Set<String> tabs = new LinkedHashSet<>(ActionPadKeyMap.tabIds());
-        tabs.remove(HIDDEN_BY_DEFAULT);
+        for (String hidden : HIDDEN_BY_DEFAULT) tabs.remove(hidden);
         return tabs;
     }
 

@@ -15,11 +15,12 @@ A more seamless experience with virtual display will be Artemis paired with [Apo
 
 Thortemis is a fork of Artemis that adds an **action pad** for two-screen handhelds such as the AYN Thor. While you stream a game from your PC with Apollo or Sunshine, the second (bottom) screen becomes a touch panel of keys, so you can reach your number bar, interface shortcuts and mouse without a keyboard. It was built for World of Warcraft but sends ordinary Windows key codes, so it works for any game or app.
 
-> **Status:** early release. The pad's logic has automated tests (144 unit tests), but the screens have so far only been checked by building them, not on many devices. Please report problems with your device model and a description of what you saw.
+> **Status:** early release. The pad's logic has automated tests (147 unit tests), but the screens have so far only been checked by building them, not on many devices. Please report problems with your device model and a description of what you saw.
 
 ## What you get
 
-- **Key pages:** Interface (Character, Spellbook, Talents, Quest Log, Map, Social, Guild, Group Finder, Professions, Follow, Hide UI, Sit / stand), Target, Utility, Chat, Replies and F-Keys, plus a number row. F-Keys is hidden until you turn it on.
+- **Key pages:** Interface (Character, Spellbook, Talents, Quest Log, Map, Social, Guild, Group Finder, Professions, Follow, Hide UI, Sit / stand), Target, Utility, Chat, Replies, F-Keys and Paddles, plus a number row. F-Keys and Paddles are hidden until you turn them on.
+- **Paddles tab (off by default):** thirteen buttons for the extra controller buttons the Controller Forever addon can learn: L4, R4, L5, R5, E1 to E4 and G1 to G5. Each sends a keyboard key (F13 to F24, then Scroll Lock for G5) that you teach the addon in its Set Up screen (press A on the button's row, then tap the pad button). Change any key in Edit if you prefer others. Not tested with the addon on a real PC.
 - **Tabs on or off:** in Edit, under Tabs, tap a tab to hide or show it, so the pad keeps only what you use. The last tab stays on.
 - **Chat tab:** two columns. On the left, ways to open chat with the on-screen keyboard up: Open chat, Reply, and one-tap Party, Guild, Raid, Say and Yell (each types `/p `, `/g `, `/raid `, `/s ` or `/y ` and waits for your message). On the right, a slash command opener and seven one-tap emotes and commands (Dance, Assist, Wave, Cheer, Bow, Laugh). These openers need the Keyboard tab turned on.
 - **Replies tab:** a full-screen grid of 24 one-tap chat lines (Thanks, On my way, Be right back, Need heals, Need rez, LFG, AFK and more), with no number block beside it. A row along the top picks the channel for every reply: Say, Yell, Party, Raid or Guild (Say to start with; your pick is remembered). To change the words, tap Edit, pick the button, then Edit message.
